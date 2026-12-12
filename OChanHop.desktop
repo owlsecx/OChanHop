@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OChanHop
+Comment=Offline Wi-Fi channel planner with regulatory-compliance checks — scores interference, flags disallowed channels, never keys a radio
+Exec=OChanHop
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=Security;System;
+Keywords=OChanHop;owlsec;security;wifi;channel;survey;interference;regulatory;compliance;dfs;
+StartupNotify=true

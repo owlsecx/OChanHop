@@ -1,61 +1,158 @@
-# 🦉 OChanHop
+<h1 align="center">🦉 OChanHop</h1>
+
+<p align="center"><b>Offline Wi-Fi Channel Planner & Survey Analyzer</b><br/>
+co-channel / adjacent interference scoring · regulatory-domain & DFS compliance · cleaner-plan advice</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-Security-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0.1-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OChanHop** — part of the OwlSec Toolkit.
+<p align="center">
+  <a href="https://github.com/owlsecx/OChanHop/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — OChanHop analyses a survey you already captured; it never keys a radio or transmits. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-OChanHop uses a Wi-Fi site survey you have already collected (BSSID, SSID, channel, RSSI, width) to plan a clean channel layout. It scores how busy and congested each channel is, recommends the best channel per band and builds a scan dwell plan. It works offline and never transmits on a radio.
+> 🔓 **OChanHop is fully open source.** The complete source code is published in this
+> repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+OChanHop reads a Wi-Fi site-survey CSV and turns it into a channel plan. It
+scores co-channel and adjacent-channel interference across 2.4 / 5 / 6 GHz,
+flags channels not allowed in the chosen regulatory domain (and DFS channels),
+and recommends a cleaner assignment — all offline.
+
+---
+
+## 💭 Why I built this
+
+Picking Wi-Fi channels by eyeballing a scanner is how you end up with three APs
+fighting over channel 6 and someone running a 5 GHz channel that's illegal in
+their country. The real analysis — co-channel vs adjacent overlap, which
+channels the regulatory domain actually permits, which are DFS — is mechanical
+but tedious. I wanted a tool that takes the survey I already captured and just
+tells me the interference score and a compliant, cleaner plan, without ever
+touching the radio. That is OChanHop.
 
 ---
 
 ## ✨ Features
 
-- Site-survey analyzer with a per-channel interference and utilisation score
-- Best-channel recommendation for 2.4, 5 and 6 GHz plus a scan dwell plan
-- Channel maps for 2.4 / 5 / 6 GHz, including DFS and 6 GHz PSC channels
-- Regulatory-domain reference and compliance checks (FCC, ETSI, MIC and more)
-- Findings graded A+ to F with MITRE ATT&CK mapping
-- Reports in TXT / JSON / Markdown / CSV / SARIF
+- **Interference scoring** — co-channel and adjacent-channel overlap
+- **Regulatory-domain compliance** (US / EU / JP / …) and **DFS** flagging
+- 2.4 / 5 / 6 GHz **channel maps** and a **regulatory-domain reference**
+- Cleaner channel-plan recommendation with a grade
+- Synthetic survey generator / `--demo`
+- Reports: TXT / JSON / Markdown / CSV / SARIF; interactive menu + CLI
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- Prebuilt binary: no dependencies
+- From source: Go 1.21 or newer (standard library only)
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `OChanHop` from the
+[v1.0 release](https://github.com/owlsecx/OChanHop/releases/tag/v1.0):
+
+```bash
+chmod +x OChanHop
+./OChanHop --help
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/OChanHop.git
+cd OChanHop
+go build -o OChanHop .
+./OChanHop --help
+```
 
 ---
 
 ## 🚀 Usage
 
 ```bash
-./OChanHop                                   # interactive menu
-./OChanHop --analyze survey.csv --domain EU
-./OChanHop --channels
-./OChanHop --demo
+OChanHop                               # interactive menu
+OChanHop --demo
+OChanHop --analyze survey.csv --domain US --json
+OChanHop --channels
+OChanHop --regdomains
+OChanHop --version            # print version and exit
 ```
 
-Run `./OChanHop --help` for the full list of options.
+`--help` lists every option.
+
+---
+
+## 🗂️ Project layout
+
+A single Go module (`package main`), standard library only:
+
+```
+LICENSE
+README.md
+go.mod
+.gitignore
+OChanHop.desktop
+app.go
+banner_ansi_shadow_block_font.go
+cli_mode.go
+config_history.go
+doc.go
+engreport_core_report.go
+formatting_stats.go
+help_box.go
+input_cancellation.go
+interactive_modules.go
+main_menu_entry_point.go
+reference_modules_channel_maps_regulatory_domains.go
+settings_tool_items_common_items.go
+ui_primitives.go
+```
+
+---
+
+## 🔍 Transparency
+
+OChanHop is fully open source: the complete code is in this repository, so you can read
+exactly what it does. **No telemetry, no analytics, no licence check-in.** It uses only the Go standard library.
+Verify it yourself — read the source.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/OChanHop/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+OChanHop is part of the **OwlSec Toolkit**: 275+ original security and privacy tools,
+shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -63,23 +160,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, the Go toolchain version it was built with, and every bundled
-  component with its exact version and license. Feed it to Grype, Trivy or
-  Dependency-Track to audit our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).
